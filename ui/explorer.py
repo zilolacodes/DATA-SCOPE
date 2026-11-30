@@ -35,6 +35,7 @@ from ui.components import (
     render_empty_state,
     render_delimiter_fix,
     file_token,
+    DemoFile,
 )
 from core.parsing import detect_delimiter, suggest_better_delimiter, SUPPORTED_EXTENSIONS
 from core.profiling import is_numeric_column, get_histogram_spec
@@ -55,7 +56,7 @@ def render_single_explorer() -> None:
         </div>
         """, unsafe_allow_html=True)
 
-        up_cfg_col1, up_cfg_col2, up_cfg_col3 = st.columns([3.6, 2.4, 4.0], vertical_alignment="top")
+        up_cfg_col1, up_cfg_col2, up_cfg_col3 = st.columns([4.1, 2.1, 3.8], vertical_alignment="top")
         with up_cfg_col1:
             delimiter_choice = st.segmented_control(
                 "Separator",
@@ -85,14 +86,39 @@ def render_single_explorer() -> None:
                 key=KEY_SINGLE_MAIN_UPLOADER,
                 help="The file is read on this computer and never changed."
             )
+            if main_file is None:
+                btn_d1, btn_d2 = st.columns([0.62, 0.38], vertical_alignment="center")
+                with btn_d1:
+                    if st.button("Try sample data", key="btn_load_demo_single", help="Try the explorer with a pre-loaded customer churn dataset"):
+                        st.session_state["use_demo_single"] = True
+                        st.rerun()
+                with btn_d2:
+                    if st.session_state.get("use_demo_single", False):
+                        if st.button("Reset", key="btn_clear_demo_single"):
+                            st.session_state["use_demo_single"] = False
+                            st.rerun()
+            else:
+                st.session_state["use_demo_single"] = False
 
     active_file = main_file
+    if active_file is None and st.session_state.get("use_demo_single", False):
+        import os
+        sample_path = os.path.join("samples", "customer_churn_features.csv")
+        if not os.path.exists(sample_path):
+            sample_path = "M3C4_BEFORE.csv"
+        if os.path.exists(sample_path):
+            with open(sample_path, "rb") as f:
+                active_file = DemoFile("customer_churn_features.csv", f.read())
+
     active_delim_choice = delimiter_choice
     active_dec_choice = decimal_choice
 
     if active_file is None:
-        render_empty_state("Add a CSV, Parquet or Excel file above. You will get a verdict on whether it is ready for training, with each problem, the affected rows and a suggested fix.")
+        render_empty_state("Add a CSV, Parquet or Excel file above, or click 'Load sample dataset' to preview quality checks.")
     else:
+        if isinstance(active_file, DemoFile):
+            st.caption("Active data: **customer_churn_features.csv** (Sample dataset · 50 records · 9 features). Upload a file above to inspect your own data.")
+
         active_bytes = active_file.getvalue()
 
         # Resolve delimiter
@@ -147,16 +173,18 @@ def render_single_explorer() -> None:
             </div>
             """, unsafe_allow_html=True)
 
-            filter_c1, filter_c2, filter_c3 = st.columns([1.5, 1.5, 3])
+            filter_c1, filter_c2, filter_c3 = st.columns([1.6, 1.5, 2.9], vertical_alignment="center")
             with filter_c1:
                 show_space_only = st.checkbox(
-                    "Only rows with a cell containing just spaces",
-                    key=KEY_SINGLE_FILTER_SPACE_ONLY
+                    "Space-only cells",
+                    key=KEY_SINGLE_FILTER_SPACE_ONLY,
+                    help="Show only rows containing cells with whitespace only"
                 )
             with filter_c2:
                 show_duplicates = st.checkbox(
-                    "Only duplicate rows",
-                    key=KEY_SINGLE_FILTER_DUPLICATES
+                    "Duplicate rows",
+                    key=KEY_SINGLE_FILTER_DUPLICATES,
+                    help="Show only duplicate rows across the dataset"
                 )
             with filter_c3:
                 search_query = st.text_input("Search rows", placeholder="Search rows…", label_visibility="collapsed")

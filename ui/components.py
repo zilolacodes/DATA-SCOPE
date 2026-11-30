@@ -149,3 +149,16 @@ def render_delimiter_fix(
             st.button("Keep one column", on_click=_keep,
                       key=f"keep_delimiter_{state_key}_{token}", width="stretch")
     st.stop()
+
+
+class DemoFile:
+    """Mock file object for pre-loaded sample datasets."""
+
+    def __init__(self, name: str, data: bytes):
+        self.name = name
+        self._data = data
+        self.size = len(data)
+
+    def getvalue(self) -> bytes:
+        return self._data
+

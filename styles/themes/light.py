@@ -327,16 +327,16 @@ def get_light_theme_css() -> str:
         flex-direction: column !important;
     }}
     .st-key-upload_card [data-testid="stHorizontalBlock"] > div[data-testid="stColumn"]:nth-child(1) {{
-        flex: 3.6 1 0px !important;
-        width: 36% !important;
+        flex: 4.1 1 0px !important;
+        width: 41% !important;
     }}
     .st-key-upload_card [data-testid="stHorizontalBlock"] > div[data-testid="stColumn"]:nth-child(2) {{
-        flex: 2.4 1 0px !important;
-        width: 24% !important;
+        flex: 2.1 1 0px !important;
+        width: 21% !important;
     }}
     .st-key-upload_card [data-testid="stHorizontalBlock"] > div[data-testid="stColumn"]:nth-child(3) {{
-        flex: 4.0 1 0px !important;
-        width: 40% !important;
+        flex: 3.8 1 0px !important;
+        width: 38% !important;
     }}
 
     /* Ensure Full Column Width for Segmented Controls & Dropzone */
@@ -414,7 +414,7 @@ def get_light_theme_css() -> str:
 
     /* Segment Buttons: Equal Flex Distribution, Perfectly Centered, Zero Clipping */
     .st-key-upload_card [data-testid="stButtonGroup"] div[role="radiogroup"] button[role="radio"] {{
-        flex: 1 1 0px !important;
+        flex: 1 1 auto !important;
         min-width: 0 !important;
         height: 100% !important;
         background: transparent !important;
@@ -422,8 +422,8 @@ def get_light_theme_css() -> str:
         border-radius: 9999px !important;
         color: #475569 !important;
         font-weight: 600 !important;
-        font-size: 0.82rem !important;
-        padding: 0 6px !important;
+        font-size: 0.80rem !important;
+        padding: 0 4px !important;
         margin: 0 !important;
         display: inline-flex !important;
         align-items: center !important;
@@ -769,7 +769,8 @@ def get_light_theme_css() -> str:
         border: 1px solid rgba(79, 70, 229, 0.18) !important;
         border-top: 1.5px solid #FFFFFF !important;
         border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
-        padding: 0.65rem 1.6rem !important;
+        padding: 0.45rem 0.95rem !important;
+        font-size: 0.84rem !important;
         font-weight: 600 !important;
         letter-spacing: -0.01em !important;
         box-shadow: inset 0 1.5px 1.5px #FFFFFF,
@@ -924,11 +925,13 @@ def get_light_theme_css() -> str:
         border-top: 1.5px solid #FFFFFF !important;
         border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
         border-radius: 999px !important;
-        padding: 0.42rem 1.15rem !important;
+        padding: 0.42rem 1.0rem !important;
         box-shadow: inset 0 1px 1px #FFFFFF,
                     0 3px 8px rgba(40, 35, 70, 0.06) !important;
         transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
         width: fit-content !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
     }}
     [data-testid="stCheckbox"]:hover {{
         border-color: rgba(79, 70, 229, 0.35) !important;
@@ -939,9 +942,10 @@ def get_light_theme_css() -> str:
     [data-testid="stCheckbox"] label {{
         display: inline-flex !important;
         align-items: center !important;
-        gap: 10px !important;
+        gap: 8px !important;
         cursor: pointer !important;
         margin: 0 !important;
+        max-width: 100% !important;
     }}
     [data-testid="stCheckbox"] span[role="checkbox"] {{
         background: #F4F1EA !important;
@@ -949,6 +953,7 @@ def get_light_theme_css() -> str:
         border-radius: 6px !important;
         box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08) !important;
         transition: all 0.2s ease !important;
+        flex-shrink: 0 !important;
     }}
     [data-testid="stCheckbox"] span[role="checkbox"][aria-checked="true"] {{
         background: #4F46E5 !important;
@@ -963,6 +968,9 @@ def get_light_theme_css() -> str:
         font-weight: 600 !important;
         color: #1E1B4B !important;
         margin: 0 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
     }}
 
     /* 6. SELECTBOXES & TEXT INPUTS: Recessed Carved Capsule */

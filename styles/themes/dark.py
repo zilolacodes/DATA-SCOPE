@@ -432,16 +432,16 @@ def get_dark_theme_css() -> str:
         flex-direction: column !important;
     }}
     .st-key-upload_card [data-testid="stHorizontalBlock"] > div[data-testid="stColumn"]:nth-child(1) {{
-        flex: 3.6 1 0px !important;
-        width: 36% !important;
+        flex: 4.1 1 0px !important;
+        width: 41% !important;
     }}
     .st-key-upload_card [data-testid="stHorizontalBlock"] > div[data-testid="stColumn"]:nth-child(2) {{
-        flex: 2.4 1 0px !important;
-        width: 24% !important;
+        flex: 2.1 1 0px !important;
+        width: 21% !important;
     }}
     .st-key-upload_card [data-testid="stHorizontalBlock"] > div[data-testid="stColumn"]:nth-child(3) {{
-        flex: 4.0 1 0px !important;
-        width: 40% !important;
+        flex: 3.8 1 0px !important;
+        width: 38% !important;
     }}
 
     /* Ensure Full Column Width for Controls */
@@ -534,7 +534,7 @@ def get_dark_theme_css() -> str:
     [data-testid="stButtonGroup"] button,
     div[data-baseweb="tab"],
     div[role="radiogroup"] label {{
-        flex: 1 1 0px !important;
+        flex: 1 1 auto !important;
         min-width: 0 !important;
         height: 100% !important;
         background: transparent !important;
@@ -542,8 +542,8 @@ def get_dark_theme_css() -> str:
         border-radius: 9999px !important;
         color: #8DA197 !important;
         font-weight: 600 !important;
-        font-size: 0.82rem !important;
-        padding: 0 6px !important;
+        font-size: 0.80rem !important;
+        padding: 0 4px !important;
         margin: 0 !important;
         display: inline-flex !important;
         align-items: center !important;
@@ -752,7 +752,8 @@ def get_dark_theme_css() -> str:
         border: 1px solid rgba(50, 190, 130, 0.18) !important;
         border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
         border-bottom: 1px solid rgba(0, 0, 0, 0.45) !important;
-        padding: 0.60rem 1.45rem !important;
+        padding: 0.45rem 0.95rem !important;
+        font-size: 0.84rem !important;
         font-weight: 600 !important;
         letter-spacing: -0.01em !important;
         box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.06),
@@ -808,6 +809,8 @@ def get_dark_theme_css() -> str:
         box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4) !important;
         transition: all 200ms ease !important;
         width: fit-content !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
     }}
     [data-testid="stCheckbox"]:hover {{
         border-color: rgba(39, 213, 139, 0.35) !important;
@@ -819,6 +822,7 @@ def get_dark_theme_css() -> str:
         gap: 8px !important;
         cursor: pointer !important;
         margin: 0 !important;
+        max-width: 100% !important;
     }}
     [data-testid="stCheckbox"] span[role="checkbox"] {{
         background: #050F0B !important;
@@ -826,6 +830,7 @@ def get_dark_theme_css() -> str:
         border-radius: 4px !important;
         box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6) !important;
         transition: all 0.2s ease !important;
+        flex-shrink: 0 !important;
     }}
     [data-testid="stCheckbox"] span[role="checkbox"][aria-checked="true"] {{
         background: #27D58B !important;
@@ -839,6 +844,9 @@ def get_dark_theme_css() -> str:
         font-weight: 600 !important;
         color: #EAF5EF !important;
         margin: 0 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
     }}
 
     /* METRIC CARDS */

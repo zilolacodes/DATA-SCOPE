@@ -32,7 +32,11 @@ dist/
 
 # Development scratchpads & screenshots
 scratch/
-screenshots/
+screenshots/*
+!screenshots/06_check_verdict_light.png
+!screenshots/07_feature_signal_light.png
+!screenshots/08_split_check_light.png
+!screenshots/09_check_verdict_dark.png
 product_audit/
 setup-check.txt
 checks.txt

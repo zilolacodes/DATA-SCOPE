@@ -79,13 +79,13 @@ def render_readiness(df: pd.DataFrame, raw: bytes, delimiter: str, name: str,
     record = build_record(result, name, raw, delimiter, encoding or "unknown", decimal_sep, ignored=list(ignore),
                           signal=signal, rules=rules)
     stem = name.rsplit(".", 1)[0]
-    d1, d2, d3, d4 = st.columns([1.3, 1.3, 1.5, 1.2])
+    d1, d2, d3, d4 = st.columns([1.1, 1.1, 1.1, 1.1])
     with d1:
-        st.download_button("Download report (HTML)", to_html(record), file_name=f"{stem}_readiness.html",
+        st.download_button("Report (HTML)", to_html(record), file_name=f"{stem}_readiness.html",
                            mime="text/html", icon=":material/description:", width="stretch",
                            help="A self-contained page with the verdict, every finding, the file's SHA-256 and the settings used.")
     with d2:
-        st.download_button("Download results (JSON)", to_json(record), file_name=f"{stem}_readiness.json",
+        st.download_button("Results (JSON)", to_json(record), file_name=f"{stem}_readiness.json",
                            mime="application/json", icon=":material/data_object:", width="stretch",
                            help="The same results in a machine-readable form, for notebooks or CI.")
     n_fix = fix_count(result)
@@ -94,7 +94,7 @@ def render_readiness(df: pd.DataFrame, raw: bytes, delimiter: str, name: str,
                                   ignored=list(ignore))
         with d3:
             st.download_button(
-                f"Download fix script ({n_fix} fix{'es' if n_fix != 1 else ''})", script.encode("utf-8"),
+                f"Fix script ({n_fix})", script.encode("utf-8"),
                 file_name=f"{stem}_fix.py", mime="text/x-python", icon=":material/build:", width="stretch",
                 help="A pandas script that applies the suggested fixes and writes a new file "
                      f"({stem}_fixed). Your original file is never changed. Fixes that need judgement "

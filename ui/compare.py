@@ -22,7 +22,7 @@ from ui.cache import (
     cached_validate_id_column,
     cached_compare_records,
 )
-from ui.components import render_section_banner, render_empty_state, render_delimiter_fix, file_token
+from ui.components import render_section_banner, render_empty_state, render_delimiter_fix, file_token, DemoFile
 from core.parsing import detect_delimiter, suggest_better_delimiter, SUPPORTED_EXTENSIONS
 from core.comparison import (
     check_identical_datasets,
@@ -72,9 +72,38 @@ def render_compare_workspace() -> None:
                 help="Select the updated or modified version of your dataset."
             )
 
+    if before_file is not None or after_file is not None:
+        st.session_state["use_demo_compare"] = False
+
+    if (before_file is None or after_file is None) and st.session_state.get("use_demo_compare", False):
+        import os
+        b_p = os.path.join("samples", "customer_churn_features.csv")
+        a_p = os.path.join("samples", "customer_churn_v2_engineered.csv")
+        if not (os.path.exists(b_p) and os.path.exists(a_p)):
+            b_p, a_p = "M3C4_BEFORE.csv", "M3C4_AFTER.csv"
+        if os.path.exists(b_p) and os.path.exists(a_p):
+            with open(b_p, "rb") as f:
+                before_file = DemoFile("customer_churn_features.csv", f.read())
+            with open(a_p, "rb") as f:
+                after_file = DemoFile("customer_churn_v2_engineered.csv", f.read())
+
     if before_file is None or after_file is None:
-        render_empty_state("Add the previous and the new version of a file above to see what changed.")
+        col_demo_c, _ = st.columns([0.45, 0.55])
+        with col_demo_c:
+            if st.button("Load sample comparison", key="btn_load_demo_compare", help="Compare two versions of a customer churn dataset"):
+                st.session_state["use_demo_compare"] = True
+                st.rerun()
+        render_empty_state("Add the previous and the new version of a file above to see what changed, or click 'Load sample comparison' to preview version differences.")
     else:
+        if isinstance(before_file, DemoFile):
+            d_col1, d_col2 = st.columns([0.8, 0.2], vertical_alignment="center")
+            with d_col1:
+                st.caption("Comparing sample versions: **customer_churn_features.csv** vs **customer_churn_v2_engineered.csv** (50 records · schema evolution). Upload files above to inspect your own data.")
+            with d_col2:
+                if st.button("Reset", key="btn_clear_demo_compare"):
+                    st.session_state["use_demo_compare"] = False
+                    st.rerun()
+
         # Delimiter Selection
         b_bytes = before_file.getvalue()
         a_bytes = after_file.getvalue()
