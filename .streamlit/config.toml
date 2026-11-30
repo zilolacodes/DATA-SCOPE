@@ -1,0 +1,46 @@
+[server]
+maxUploadSize = 200
+
+[theme]
+baseRadius = "14px"
+buttonRadius = "14px"
+showWidgetBorder = false
+
+[theme.dark]
+primaryColor = "#27D58B"
+backgroundColor = "#0D1C17"
+secondaryBackgroundColor = "#0C1A15"
+textColor = "#DCEBE3"
+borderColor = "rgba(39, 213, 139, 0.18)"
+linkColor = "#5BFFB0"
+blueColor = "#19E8C8"
+blueBackgroundColor = "#102520"
+blueTextColor = "#EAF5EF"
+greenTextColor = "#5BFFB0"
+dataframeHeaderBackgroundColor = "#132A23"
+dataframeHeaderTextColor = "#A6D4C0"
+dataframeBorderColor = "#1E3A31"
+
+[theme.light]
+primaryColor = "#4338CA"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EEECE5"
+textColor = "#0B1020"
+borderColor = "#E2DFD5"
+linkColor = "#4338CA"
+blueColor = "#4338CA"
+blueBackgroundColor = "#ECEBF8"
+blueTextColor = "#0B1020"
+greenTextColor = "#166534"
+dataframeHeaderBackgroundColor = "#F2F1EB"
+dataframeHeaderTextColor = "#3B4458"
+dataframeBorderColor = "#E4E1D8"
+
+[client]
+# "viewer" keeps the ⋮ menu with Light / Dark / System (the Theme button uses it);
+# "minimal" removed it, which left no way to switch themes.
+toolbarMode = "viewer"
+
+[browser]
+# The app makes no network requests: do not send Streamlit usage statistics.
+gatherUsageStats = false

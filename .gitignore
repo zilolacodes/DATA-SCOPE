@@ -1,0 +1,38 @@
+# Virtual environment
+.venv/
+venv/
+ENV/
+env/
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Streamlit runtime & secrets
+.streamlit/secrets.toml
+
+# Operating system & IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Build & egg outputs
+*.egg-info/
+build/
+dist/
+
+# Binaries & Compressed archives
+*.rar
+*.zip
+*.tar.gz
+*.exe
+
+# Development scratchpads & screenshots
+scratch/
+screenshots/
+product_audit/
+setup-check.txt
+checks.txt
